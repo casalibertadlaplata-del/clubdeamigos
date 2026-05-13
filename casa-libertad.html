@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Libertad — Sembrando Futuros</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tierra: #C4622D;
+    --miel: #E8A44A;
+    --crema: #F7F0E6;
+    --verde: #2D6A4F;
+    --verde-claro: #52B788;
+    --noche: #1A1A2E;
+    --gris: #6B6B7B;
+    --blanco: #FDFAF6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--noche);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(253, 250, 246, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 98, 45, 0.12);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--tierra);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--verde); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--noche);
+    font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--tierra); }
+
+  .nav-cta {
+    background: var(--tierra);
+    color: white !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--verde) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(232, 164, 74, 0.08) 0%, transparent 70%),
+                radial-gradient(ellipse at 20% 80%, rgba(82, 183, 136, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(196, 98, 45, 0.08);
+    border: 1px solid rgba(196, 98, 45, 0.2);
+    color: var(--tierra);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    width: fit-content; margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--tierra); border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--noche);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--tierra);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 em::after {
+    content: '';
+    position: absolute; bottom: 2px; left: 0; right: 0;
+    height: 3px;
+    background: var(--miel);
+    border-radius: 2px;
+    transform: scaleX(0); transform-origin: left;
+    animation: lineExpand 0.8s 0.9s ease forwards;
+  }
+
+  .hero-desc {
+    margin-top: 1.5rem;
+    font-size: 1.15rem; line-height: 1.7;
+    color: var(--gris); max-width: 480px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--tierra); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; color: var(--gris);
+    font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; margin-top: 0.3rem;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--tierra); color: white;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 600;
+    font-size: 0.95rem; letter-spacing: 0.01em;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(196, 98, 45, 0.3);
+  }
+  .btn-primary:hover {
+    background: var(--verde); transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(45, 106, 79, 0.35);
+  }
+
+  .btn-secondary {
+    border: 1.5px solid var(--noche); color: var(--noche);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-secondary:hover { border-color: var(--tierra); color: var(--tierra); }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 5rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: relative; width: 100%; max-width: 480px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-card-main {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(26,26,46,0.12), 0 4px 16px rgba(26,26,46,0.06);
+    position: relative;
+  }
+
+  .hero-card-img {
+    height: 280px;
+    background: linear-gradient(135deg, #C4622D 0%, #E8A44A 40%, #2D6A4F 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-card-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-card-img .big-icon {
+    font-size: 6rem; filter: drop-shadow(0 4px 20px rgba(0,0,0,0.2));
+    position: relative; z-index: 1;
+  }
+
+  .hero-card-body { padding: 1.8rem; }
+  .hero-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--noche);
+  }
+  .hero-card-body p {
+    color: var(--gris); font-size: 0.9rem; margin-top: 0.5rem; line-height: 1.6;
+  }
+
+  .floating-badge {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 0.9rem 1.2rem;
+    box-shadow: 0 8px 30px rgba(26,26,46,0.14);
+    display: flex; align-items: center; gap: 0.7rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .badge-1 { top: 10%; right: -20px; }
+  .badge-2 { bottom: 15%; left: -30px; animation-delay: -1.5s; }
+
+  .badge-icon { font-size: 1.6rem; }
+  .badge-text { font-size: 0.75rem; }
+  .badge-text strong { display: block; color: var(--noche); font-weight: 600; }
+  .badge-text span { color: var(--gris); }
+
+  .hero-bg-shape {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,164,74,0.12) 0%, transparent 70%);
+    right: -100px; top: 50%; transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* SECTION COMÚN */
+  section { padding: 7rem 5rem; }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--verde); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .section-tag::before {
+    content: ''; width: 24px; height: 2px; background: var(--verde);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.2;
+    letter-spacing: -0.02em; color: var(--noche);
+  }
+
+  /* IMPACTO */
+  .impacto { background: var(--crema); }
+
+  .impacto-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    margin-top: 4rem;
+  }
+
+  .impacto-text p {
+    color: var(--gris); font-size: 1.05rem;
+    line-height: 1.8; margin-top: 1.5rem;
+  }
+
+  .impacto-items {
+    display: grid; gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .impacto-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: white; border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    border-left: 4px solid var(--verde-claro);
+    box-shadow: 0 2px 12px rgba(26,26,46,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .impacto-item:hover { transform: translateX(4px); box-shadow: 0 4px 20px rgba(26,26,46,0.1); }
+
+  .impacto-item-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .impacto-item-content h4 { font-weight: 600; font-size: 1rem; color: var(--noche); }
+  .impacto-item-content p { font-size: 0.88rem; color: var(--gris); margin-top: 0.2rem; line-height: 1.5; }
+
+  .impacto-visual {
+    background: linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 100%);
+    border-radius: 28px; padding: 3rem;
+    color: white; position: relative; overflow: hidden;
+  }
+
+  .impacto-visual::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem; line-height: 1;
+    color: rgba(255,255,255,0.06);
+    top: -4rem; left: 1rem;
+    pointer-events: none;
+  }
+
+  .impacto-visual blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-style: italic;
+    line-height: 1.5; position: relative; z-index: 1;
+  }
+
+  .impacto-visual cite {
+    display: block; margin-top: 1.5rem;
+    font-style: normal; font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  .impacto-visual .num-highlight {
+    margin-top: 2.5rem; padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .num-item .num { font-size: 2.5rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+  .num-item .label { font-size: 0.8rem; opacity: 0.75; margin-top: 0.2rem; }
+
+  /* RSE */
+  .rse {
+    background: var(--noche);
+    color: white;
+    position: relative; overflow: hidden;
+  }
+
+  .rse::before {
+    content: '';
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(196,98,45,0.15) 0%, transparent 70%);
+    top: -200px; right: -100px; pointer-events: none;
+  }
+
+  .rse::after {
+    content: '';
+    position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(82,183,136,0.1) 0%, transparent 70%);
+    bottom: -100px; left: -50px; pointer-events: none;
+  }
+
+  .rse .section-tag { color: var(--miel); }
+  .rse .section-tag::before { background: var(--miel); }
+  .rse .section-title { color: white; }
+
+  .rse-subtitle {
+    color: rgba(255,255,255,0.6);
+    font-size: 1.05rem; max-width: 560px;
+    line-height: 1.7; margin-top: 1rem;
+  }
+
+  .rse-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 4rem; position: relative; z-index: 1;
+  }
+
+  .rse-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 2.2rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+
+  .rse-card::before {
+    content: ''; position: absolute;
+    inset: 0; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(196,98,45,0.1) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .rse-card:hover { transform: translateY(-6px); border-color: rgba(196,98,45,0.3); }
+  .rse-card:hover::before { opacity: 1; }
+
+  .rse-card-icon {
+    width: 56px; height: 56px;
+    background: rgba(196,98,45,0.2);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1.5rem;
+  }
+
+  .rse-card h3 {
+    font-weight: 600; font-size: 1.1rem;
+    margin-bottom: 0.8rem; color: white;
+  }
+
+  .rse-card p { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.6; }
+
+  .rse-benefits {
+    margin-top: 4rem; padding: 2.5rem;
+    background: rgba(232,164,74,0.1);
+    border: 1px solid rgba(232,164,74,0.2);
+    border-radius: 20px; position: relative; z-index: 1;
+  }
+
+  .rse-benefits h3 {
+    color: var(--miel); font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 1.5rem;
+  }
+
+  .benefits-list {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .benefit-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    color: rgba(255,255,255,0.8); font-size: 0.9rem;
+  }
+
+  .benefit-item::before {
+    content: '✓'; width: 22px; height: 22px;
+    background: var(--verde-claro); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+
+  /* CLUB */
+  .club { background: var(--crema); }
+
+  .club-header { text-align: center; }
+
+  .club-desc {
+    color: var(--gris); font-size: 1.05rem; max-width: 600px;
+    margin: 1rem auto 0; line-height: 1.7;
+  }
+
+  .planes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 4rem;
+    align-items: start;
+  }
+
+  .plan {
+    background: white; border-radius: 24px;
+    padding: 2.5rem; position: relative; overflow: hidden;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(26,26,46,0.06);
+  }
+
+  .plan:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(26,26,46,0.12);
+  }
+
+  .plan.featured {
+    background: var(--tierra); color: white;
+    border-color: var(--tierra);
+    transform: scale(1.04);
+    box-shadow: 0 20px 60px rgba(196,98,45,0.3);
+  }
+
+  .plan.featured:hover { transform: scale(1.04) translateY(-6px); }
+
+  .plan-badge {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--miel); color: var(--noche);
+    font-size: 0.7rem; font-weight: 700;
+    padding: 0.25rem 0.8rem; border-radius: 100px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  .plan-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+
+  .plan-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--noche);
+  }
+  .plan.featured .plan-name { color: white; }
+
+  .plan-price {
+    margin-top: 1.2rem;
+    display: flex; align-items: baseline; gap: 0.3rem;
+  }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--tierra); line-height: 1;
+  }
+  .plan.featured .price-amount { color: white; }
+
+  .price-period { color: var(--gris); font-size: 0.9rem; }
+  .plan.featured .price-period { color: rgba(255,255,255,0.7); }
+
+  .plan-divider {
+    border: none;
+    border-top: 1px solid rgba(26,26,46,0.1);
+    margin: 1.5rem 0;
+  }
+  .plan.featured .plan-divider { border-color: rgba(255,255,255,0.2); }
+
+  .plan-features { list-style: none; display: grid; gap: 0.75rem; }
+
+  .plan-features li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.9rem; color: var(--gris);
+  }
+  .plan.featured .plan-features li { color: rgba(255,255,255,0.85); }
+
+  .plan-features li::before {
+    content: '✓'; width: 20px; height: 20px; flex-shrink: 0;
+    background: var(--verde-claro); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 700; color: white;
+  }
+  .plan.featured .plan-features li::before { background: rgba(255,255,255,0.25); }
+
+  .plan-cta {
+    display: block; width: 100%; margin-top: 2rem;
+    background: var(--tierra); color: white;
+    text-align: center; padding: 0.9rem;
+    border-radius: 100px; text-decoration: none;
+    font-weight: 600; font-size: 0.95rem;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(196,98,45,0.2);
+  }
+  .plan-cta:hover { background: var(--verde); transform: translateY(-2px); }
+
+  .plan.featured .plan-cta {
+    background: white; color: var(--tierra);
+  }
+  .plan.featured .plan-cta:hover { background: var(--crema); }
+
+  /* TESTIMONIOS */
+  .testimonios { overflow: hidden; }
+
+  .testimonios-header { margin-bottom: 3.5rem; }
+
+  .testimonios-track {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testimonio {
+    background: var(--crema); border-radius: 20px;
+    padding: 2rem; position: relative;
+    border: 1px solid rgba(196,98,45,0.1);
+    transition: box-shadow 0.3s;
+  }
+  .testimonio:hover { box-shadow: 0 8px 30px rgba(26,26,46,0.1); }
+
+  .testimonio-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-style: italic;
+    line-height: 1.7; color: var(--noche);
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonio-author {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .av1 { background: linear-gradient(135deg, #C4622D, #E8A44A); }
+  .av2 { background: linear-gradient(135deg, #2D6A4F, #52B788); }
+  .av3 { background: linear-gradient(135deg, #1A1A2E, #6B6B7B); }
+
+  .author-info { font-size: 0.85rem; }
+  .author-info strong { display: block; color: var(--noche); font-weight: 600; }
+  .author-info span { color: var(--gris); }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: linear-gradient(135deg, var(--tierra) 0%, #A0441A 100%);
+    color: white; text-align: center;
+    padding: 8rem 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle cx='40' cy='40' r='30' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .cta-final .section-tag { color: var(--miel); justify-content: center; }
+  .cta-final .section-tag::before { background: var(--miel); }
+
+  .cta-final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1.2;
+    max-width: 700px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .cta-final p {
+    color: rgba(255,255,255,0.75); font-size: 1.1rem;
+    max-width: 520px; margin: 1.5rem auto 0;
+    line-height: 1.7; position: relative; z-index: 1;
+  }
+
+  .cta-buttons {
+    display: flex; gap: 1rem; justify-content: center;
+    margin-top: 2.5rem; position: relative; z-index: 1;
+  }
+
+  .cta-btn-white {
+    background: white; color: var(--tierra);
+    padding: 1rem 2.4rem; border-radius: 100px;
+    text-decoration: none; font-weight: 700;
+    font-size: 1rem; transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .cta-btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  .cta-btn-outline {
+    border: 2px solid rgba(255,255,255,0.5); color: white;
+    padding: 1rem 2.4rem; border-radius: 100px;
+    text-decoration: none; font-weight: 600;
+    font-size: 1rem; transition: all 0.25s;
+  }
+  .cta-btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--noche); color: rgba(255,255,255,0.5);
+    padding: 3.5rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: white; font-weight: 700;
+  }
+  footer .footer-logo span { color: var(--miel); font-style: italic; }
+
+  footer p { font-size: 0.85rem; }
+
+  footer nav { display: flex; gap: 2rem; }
+  footer nav a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  footer nav a:hover { color: var(--miel); }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes lineExpand {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 5rem 2.5rem; }
+    .rse-grid, .planes, .testimonios-track { grid-template-columns: 1fr; }
+    .impacto-grid { grid-template-columns: 1fr; }
+    .benefits-list { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .plan.featured { transform: none; }
+    .hero-left { padding: 5rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Casa <span>Libertad</span></div>
+  <div class="nav-links">
+    <a href="#impacto">Nuestra Misión</a>
+    <a href="#rse">Empresas RSE</a>
+    <a href="#club">Club de Amigos</a>
+    <a href="#contacto" class="nav-cta">Sumarse →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="hero-tag">Sembrando futuros, construyendo libertades</div>
+    <h1>Juntos creamos <em>oportunidades</em> reales</h1>
+    <p class="hero-desc">Casa Libertad trabaja cada día para que jóvenes en situación de vulnerabilidad accedan a educación, trabajo y una vida digna. Tu apoyo hace posible el cambio.</p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1.200+</div>
+        <div class="stat-label">Jóvenes acompañados</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Años de impacto</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">87%</div>
+        <div class="stat-label">Reinserción laboral</div>
+      </div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#club" class="btn-primary">Unirme al Club de Amigos</a>
+      <a href="#rse" class="btn-secondary">
+        <span>Para empresas</span> →
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="hero-card-img">
+          <div class="big-icon">🏠</div>
+        </div>
+        <div class="hero-card-body">
+          <h3>Un espacio para crecer y soñar</h3>
+          <p>Formación, talleres, asistencia integral y redes de oportunidades para cada joven.</p>
+        </div>
+      </div>
+      <div class="floating-badge badge-1">
+        <div class="badge-icon">🌱</div>
+        <div class="badge-text">
+          <strong>+340 egresados</strong>
+          <span>en 2024</span>
+        </div>
+      </div>
+      <div class="floating-badge badge-2">
+        <div class="badge-icon">🤝</div>
+        <div class="badge-text">
+          <strong>60 empresas</strong>
+          <span>nos acompañan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section class="impacto" id="impacto">
+  <div class="section-tag">Nuestra misión</div>
+  <div class="impacto-grid">
+    <div class="impacto-text">
+      <h2 class="section-title">Transformamos vidas a través de la educación y el trabajo</h2>
+      <p>Creemos que cada joven merece una segunda oportunidad. Trabajamos con aquellos que el sistema dejó atrás, brindando herramientas concretas para que puedan construir su propio futuro.</p>
+
+      <div class="impacto-items">
+        <div class="impacto-item reveal">
+          <div class="impacto-item-icon">📚</div>
+          <div class="impacto-item-content">
+            <h4>Capacitación y formación laboral</h4>
+            <p>Oficios, habilidades digitales y acompañamiento para la inserción en el mercado de trabajo.</p>
+          </div>
+        </div>
+        <div class="impacto-item reveal reveal-delay-1">
+          <div class="impacto-item-icon">🧠</div>
+          <div class="impacto-item-content">
+            <h4>Salud mental y acompañamiento psicosocial</h4>
+            <p>Un equipo profesional que acompaña cada proceso de forma integral y humana.</p>
+          </div>
+        </div>
+        <div class="impacto-item reveal reveal-delay-2">
+          <div class="impacto-item-icon">🏗️</div>
+          <div class="impacto-item-content">
+            <h4>Red de oportunidades laborales</h4>
+            <p>Vinculamos a los jóvenes con empresas comprometidas con la inclusión real.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="impacto-visual reveal reveal-delay-1">
+      <blockquote>
+        "Casa Libertad no solo me dio herramientas — me devolvió la confianza en mí mismo y la certeza de que tengo un lugar en el mundo."
+      </blockquote>
+      <cite>— Lucas M., 22 años, egresado del programa 2023</cite>
+
+      <div class="num-highlight">
+        <div class="num-item">
+          <div class="num">93%</div>
+          <div class="label">Egresados terminaron el secundario</div>
+        </div>
+        <div class="num-item">
+          <div class="num">4x</div>
+          <div class="label">Más probabilidad de empleo formal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RSE -->
+<section class="rse" id="rse">
+  <div class="section-tag">Para empresas con propósito</div>
+  <h2 class="section-title">Inversión social que genera impacto real y medible</h2>
+  <p class="rse-subtitle">Súmate a las empresas líderes que integran a Casa Libertad en su estrategia de Responsabilidad Social Empresaria.</p>
+
+  <div class="rse-grid">
+    <div class="rse-card reveal">
+      <div class="rse-card-icon">📊</div>
+      <h3>Impacto con métricas reales</h3>
+      <p>Reportes trimestrales de impacto social, indicadores ODS y evidencia concreta del cambio que tu empresa genera.</p>
+    </div>
+    <div class="rse-card reveal reveal-delay-1">
+      <div class="rse-card-icon">🏷️</div>
+      <h3>Visibilidad y comunicación</h3>
+      <p>Co-branding en nuestras comunicaciones, redes sociales, eventos y materiales. Tu empresa como parte de la solución.</p>
+    </div>
+    <div class="rse-card reveal reveal-delay-2">
+      <div class="rse-card-icon">👥</div>
+      <h3>Talento con propósito</h3>
+      <p>Acceso prioritario a egresados capacitados y comprometidos, listos para integrarse a equipos de trabajo.</p>
+    </div>
+    <div class="rse-card reveal">
+      <div class="rse-card-icon">📄</div>
+      <h3>Certificación y compliance</h3>
+      <p>Documentación para informes de sostenibilidad, licitaciones públicas y certificaciones ESG.</p>
+    </div>
+    <div class="rse-card reveal reveal-delay-1">
+      <div class="rse-card-icon">🎓</div>
+      <h3>Voluntariado corporativo</h3>
+      <p>Programas de mentoría y voluntariado para que tu equipo se involucre directamente con los jóvenes.</p>
+    </div>
+    <div class="rse-card reveal reveal-delay-2">
+      <div class="rse-card-icon">🤝</div>
+      <h3>Alianza estratégica</h3>
+      <p>Participación en la red de empresas aliadas, acceso a espacios de networking y construcción de ecosistema.</p>
+    </div>
+  </div>
+
+  <div class="rse-benefits reveal">
+    <h3>¿Por qué elegir a Casa Libertad como aliado RSE?</h3>
+    <div class="benefits-list">
+      <div class="benefit-item">15 años de trayectoria y credibilidad institucional</div>
+      <div class="benefit-item">Alineación con ODS 1, 4, 8 y 10 de Naciones Unidas</div>
+      <div class="benefit-item">Acceso a reportes de impacto certificados</div>
+      <div class="benefit-item">Mención en medios y redes sociales de la organización</div>
+      <div class="benefit-item">Participación en eventos anuales de Casa Libertad</div>
+      <div class="benefit-item">Posibilidad de co-crear programas a medida</div>
+      <div class="benefit-item">Red de más de 60 empresas aliadas activas</div>
+      <div class="benefit-item">Deducción impositiva por donación (consultar régimen)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUB DE AMIGOS -->
+<section class="club" id="club">
+  <div class="club-header">
+    <div class="section-tag" style="justify-content:center;">Club de Amigos</div>
+    <h2 class="section-title">Elegí tu nivel de compromiso</h2>
+    <p class="club-desc">Con una suscripción mensual, te convertís en parte de nuestra comunidad y contribuís de manera sostenida al futuro de cientos de jóvenes.</p>
+  </div>
+
+  <div class="planes">
+    <!-- PLAN 1 -->
+    <div class="plan reveal">
+      <div class="plan-icon">🌱</div>
+      <div class="plan-name">Amigo Semilla</div>
+      <div class="plan-price">
+        <div class="price-amount">$5.000</div>
+        <div class="price-period">/mes</div>
+      </div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li>Boletín mensual con historias de impacto</li>
+        <li>Certificado digital de colaboración</li>
+        <li>Acceso a la comunidad de amigos</li>
+        <li>Deducción impositiva (recibo de donación)</li>
+      </ul>
+      <a href="#contacto" class="plan-cta">Comenzar →</a>
+    </div>
+
+    <!-- PLAN 2 FEATURED -->
+    <div class="plan featured reveal reveal-delay-1">
+      <div class="plan-badge">⭐ Más elegido</div>
+      <div class="plan-icon">🔥</div>
+      <div class="plan-name">Amigo Impulsor</div>
+      <div class="plan-price">
+        <div class="price-amount">$15.000</div>
+        <div class="price-period">/mes</div>
+      </div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li>Todo lo del plan Semilla</li>
+        <li>Visita presencial a Casa Libertad</li>
+        <li>Encuentros exclusivos con el equipo</li>
+        <li>Reporte semestral personalizado de impacto</li>
+        <li>Mención en nuestras redes sociales</li>
+        <li>Kit de bienvenida Casa Libertad</li>
+      </ul>
+      <a href="#contacto" class="plan-cta">Unirme ahora →</a>
+    </div>
+
+    <!-- PLAN 3 -->
+    <div class="plan reveal reveal-delay-2">
+      <div class="plan-icon">🏛️</div>
+      <div class="plan-name">Amigo Fundador</div>
+      <div class="plan-price">
+        <div class="price-amount">$40.000</div>
+        <div class="price-period">/mes</div>
+      </div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li>Todo lo del plan Impulsor</li>
+        <li>Participación en el Consejo Asesor</li>
+        <li>Nombre en placa institucional</li>
+        <li>Becas nominadas a tu nombre</li>
+        <li>Acceso a todos los eventos anuales</li>
+        <li>Reunión anual con dirección ejecutiva</li>
+      </ul>
+      <a href="#contacto" class="plan-cta">Ser Fundador →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios">
+  <div class="testimonios-header">
+    <div class="section-tag">Voces de nuestra comunidad</div>
+    <h2 class="section-title">Los que ya dijeron que sí</h2>
+  </div>
+  <div class="testimonios-track">
+    <div class="testimonio reveal">
+      <p class="testimonio-quote">"Integramos a Casa Libertad en nuestra estrategia RSE y los resultados superaron todas las expectativas. El equipo es transparente, comprometido y los informes de impacto son excelentes para nuestros stakeholders."</p>
+      <div class="testimonio-author">
+        <div class="author-avatar av1">👩‍💼</div>
+        <div class="author-info">
+          <strong>Valeria Ortiz</strong>
+          <span>Directora de Sustentabilidad, Grupo Meridian</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonio reveal reveal-delay-1">
+      <p class="testimonio-quote">"Ser parte del Club de Amigos es de las mejores decisiones que tomé. Saber que cada mes estoy aportando a algo concreto y real le da un sentido diferente al dinero."</p>
+      <div class="testimonio-author">
+        <div class="author-avatar av2">👨</div>
+        <div class="author-info">
+          <strong>Martín Suárez</strong>
+          <span>Miembro Fundador desde 2021</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonio reveal reveal-delay-2">
+      <p class="testimonio-quote">"Cuando visitamos la Casa y conocimos a los jóvenes, entendimos por qué vale la pena. No es una donación, es una inversión en personas. El impacto se ve y se siente."</p>
+      <div class="testimonio-author">
+        <div class="author-avatar av3">👩</div>
+        <div class="author-info">
+          <strong>Claudia Ferreyra</strong>
+          <span>Gerente de RRHH, TechArg S.A.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <div class="section-tag">Sumate hoy</div>
+  <h2>Cada mes podés cambiar la historia de alguien</h2>
+  <p>Ya sea como empresa aliada o como miembro del Club de Amigos, tu apoyo transforma vidas. Escribinos y te contamos cómo empezar.</p>
+  <div class="cta-buttons">
+    <a href="mailto:contacto@casalibertad.org.ar" class="cta-btn-white">Quiero ser Amigo →</a>
+    <a href="mailto:rse@casalibertad.org.ar" class="cta-btn-outline">Alianza RSE Empresarial</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Casa <span>Libertad</span></div>
+  <p>© 2025 Casa Libertad · Transformando vidas desde 2009</p>
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#impacto">Misión</a>
+    <a href="#rse">RSE</a>
+    <a href="#club">Club</a>
+    <a href="#">Contacto</a>
+  </nav>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll behavior
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 20
+      ? '0 4px 20px rgba(26,26,46,0.08)'
+      : 'none';
+  });
+</script>
+</body>
+</html>
